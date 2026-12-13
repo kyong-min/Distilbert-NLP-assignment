@@ -1,5 +1,7 @@
 # DistilBERT Sentiment Classification – NLP Course Assignment
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kyong-min/Distilbert-NLP-assignment/blob/main/DistilBertNLP_Assignment_.ipynb)
+
 This project is a sentiment classification task using the [DistilBERT](https://huggingface.co/distilbert-base-uncased) transformer model. It was created as part of an NLP course assignment by a 3rd-year undergraduate majoring in Artificial Intelligence and Computer Science.
 
 ---
@@ -34,9 +36,11 @@ The dataset is tokenized with the `DistilBertTokenizerFast`, trained on a small 
 
 ##  How to Run
 
-1. Open with **Google Colab**
+1. Open with **Google Colab** (click the badge above)
 2. Mount Google Drive and upload `IMDB Dataset.csv`
 3. Run all cells :)
+
+To run locally instead, install the dependencies with `pip install -r requirements.txt` and skip the Google Drive cell.
 
 ---
 
