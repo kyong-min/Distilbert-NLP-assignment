@@ -44,17 +44,11 @@ The dataset is tokenized with the `DistilBertTokenizerFast`, trained on a small 
 
 Below are the evaluation results after fine-tuning DistilBERT for one epoch using 5,000 training samples and 1,000 test samples from the IMDB dataset.
 
-Accuracy: 0.8658658658658659
+**Accuracy: 0.866**
 
-           precision    recall  f1-score   support
-
-negative       0.85      0.88      0.87       496
-positive       0.88      0.85      0.86       503
-
-accuracy                           0.87       999
-macro avg      0.87      0.87      0.87       999
-weighted avg   0.87      0.87      0.87       999
-
-
-
-
+| Class | Precision | Recall | F1-score | Support |
+|---|---|---|---|---|
+| negative | 0.85 | 0.88 | 0.87 | 496 |
+| positive | 0.88 | 0.85 | 0.86 | 503 |
+| macro avg | 0.87 | 0.87 | 0.87 | 999 |
+| weighted avg | 0.87 | 0.87 | 0.87 | 999 |
