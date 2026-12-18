@@ -1,5 +1,6 @@
 import pandas as pd
 import torch
+from torch.amp import GradScaler, autocast
 from torch.utils.data import DataLoader
 from torch.optim import AdamW
 from transformers import (
@@ -52,16 +53,25 @@ def load_data():
     return train_loader, val_loader, test_loader
 
 
-def train_epoch(model, loader, optimizer, scheduler, device):
+def train_epoch(model, loader, optimizer, scheduler, device, scaler):
     model.train()
     total_loss = 0
+    use_amp = device.type == "cuda"
     for batch in tqdm(loader, desc="  train"):
         batch = {k: v.to(device) for k, v in batch.items()}
-        outputs = model(**batch)
-        loss = outputs.loss
-        loss.backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), config.MAX_GRAD_NORM)
-        optimizer.step()
+        with autocast(device_type=device.type, enabled=use_amp):
+            outputs = model(**batch)
+            loss = outputs.loss
+        if use_amp:
+            scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), config.MAX_GRAD_NORM)
+            scaler.step(optimizer)
+            scaler.update()
+        else:
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), config.MAX_GRAD_NORM)
+            optimizer.step()
         scheduler.step()
         optimizer.zero_grad()
         total_loss += loss.item()
@@ -104,13 +114,14 @@ def main():
         num_training_steps=total_steps,
     )
 
+    scaler = GradScaler(enabled=(device.type == "cuda"))
     best_val_acc = 0.0
     no_improve = 0
 
     for epoch in range(config.EPOCHS):
         print(f"\nEpoch {epoch + 1}/{config.EPOCHS}")
 
-        avg_loss = train_epoch(model, train_loader, optimizer, scheduler, device)
+        avg_loss = train_epoch(model, train_loader, optimizer, scheduler, device, scaler)
 
         val_labels, val_preds = evaluate(model, val_loader, device, desc="  val")
         val_acc = accuracy_score(val_labels, val_preds)
