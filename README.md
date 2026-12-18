@@ -46,12 +46,16 @@ Early stopping triggered at epoch 4 (best: epoch 2).
 | 항목 | 값 |
 |------|-----|
 | Best Val Accuracy | **0.9140** |
-| Test Accuracy | TBD (re-run with shuffle fix) |
-| Negative F1 | TBD |
-| Positive F1 | TBD |
+| Test Accuracy | **0.9188** |
+| Negative F1 | 0.92 |
+| Positive F1 | 0.92 |
 | Epochs run | 4 / 5 (early stopped) |
 
-> **Note** — HuggingFace IMDB test split은 label 순서로 정렬되어 있어 앞 N개만 슬라이싱 시 class imbalance 발생. `.shuffle(seed=42)` 적용 후 재실행 예정.
+| Class | Precision | Recall | F1 | Support |
+|-------|-----------|--------|----|---------|
+| negative | 0.91 | 0.93 | 0.92 | 2,494 |
+| positive | 0.93 | 0.91 | 0.92 | 2,506 |
+| **accuracy** | | | **0.92** | 5,000 |
 
 ---
 
