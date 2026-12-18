@@ -59,6 +59,15 @@ Early stopping triggered at epoch 4 (best: epoch 2).
 
 ---
 
+## Experiment Log
+
+| 날짜 | Test Acc | 주요 변경사항 |
+|------|----------|-------------|
+| 2026-03-20 | 0.8659 | 베이스라인 — `distilbert-base-uncased`, 1 epoch, train 5k, lr=5e-5, 스케줄러 없음 |
+| 2026-12-18 | **0.9188** | pretrained sst-2 모델, 4 epoch (early stop), train 22.5k, lr=2e-5 + warmup, grad clip, weight decay, HTML 전처리 |
+
+---
+
 ## Project Structure
 
 ```
