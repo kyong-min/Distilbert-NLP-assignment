@@ -28,8 +28,11 @@ def load_data():
 
     train_texts = raw["train"]["text"][: config.TRAIN_SIZE]
     train_labels = raw["train"]["label"][: config.TRAIN_SIZE]
-    test_texts = raw["test"]["text"][: config.TEST_SIZE]
-    test_labels = raw["test"]["label"][: config.TEST_SIZE]
+
+    # test split은 label 순서로 정렬되어 있어 셔플 후 슬라이싱
+    test_split = raw["test"].shuffle(seed=42).select(range(config.TEST_SIZE))
+    test_texts = test_split["text"]
+    test_labels = test_split["label"]
 
     train_texts, val_texts, train_labels, val_labels = train_test_split(
         train_texts,

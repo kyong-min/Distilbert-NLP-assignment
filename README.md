@@ -41,14 +41,17 @@ IMDB 데이터셋은 HuggingFace `datasets` 라이브러리로 자동 다운로�
 
 ## Results
 
-> 실행 후 업데이트 예정
+Early stopping triggered at epoch 4 (best: epoch 2).
 
 | 항목 | 값 |
 |------|-----|
-| Test Accuracy | TBD |
+| Best Val Accuracy | **0.9140** |
+| Test Accuracy | TBD (re-run with shuffle fix) |
 | Negative F1 | TBD |
 | Positive F1 | TBD |
-| Epochs run | TBD |
+| Epochs run | 4 / 5 (early stopped) |
+
+> **Note** — HuggingFace IMDB test split은 label 순서로 정렬되어 있어 앞 N개만 슬라이싱 시 class imbalance 발생. `.shuffle(seed=42)` 적용 후 재실행 예정.
 
 ---
 
