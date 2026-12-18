@@ -1,58 +1,68 @@
-# DistilBERT Sentiment Classification – NLP Course Assignment
+# DistilBERT Sentiment Classification
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kyong-min/Distilbert-NLP-assignment/blob/main/DistilBertNLP_Assignment_.ipynb)
-
-This project is a sentiment classification task using the [DistilBERT](https://huggingface.co/distilbert-base-uncased) transformer model. It was created as part of an NLP course assignment by a 3rd-year undergraduate majoring in Artificial Intelligence and Computer Science.
+IMDB 영화 리뷰 데이터셋으로 DistilBERT를 fine-tuning해 감정(긍/부정)을 분류하는 프로젝트입니다.
 
 ---
 
-## Project Description
+## Model & Config
 
-Using a subset of the IMDB Movie Reviews dataset, this notebook fine-tunes DistilBERT to classify reviews as **positive** or **negative**.
-
-The dataset is tokenized with the `DistilBertTokenizerFast`, trained on a small batch for demonstration, and evaluated with standard metrics like accuracy and F1-score.
+| 항목 | 값 |
+|------|-----|
+| Base model | `distilbert-base-uncased-finetuned-sst-2-english` |
+| Optimizer | AdamW (`lr=2e-5`, `weight_decay=0.01`) |
+| Scheduler | Linear warmup (10%) + decay |
+| Max token length | 256 |
+| Batch size | 16 |
+| Max epochs | 5 (early stopping, patience=2) |
+| Gradient clipping | 1.0 |
 
 ---
 
 ## Dataset
 
 - Source: [IMDB Dataset](https://ai.stanford.edu/~amaas/data/sentiment/)
-- Used 5,000 samples for training and 1,000 for testing.
-- Labels:
-  - `positive` → 1
-  - `negative` → 0
+- Train: 22,500 / Val: 2,500 / Test: 5,000
+- HTML 태그 전처리 적용 (`<br />` 등 제거)
+- Labels: `positive` → 1, `negative` → 0
 
 ---
 
-##  Model & Tools
+## How to Run
 
-- Model: `distilbert-base-uncased` (HuggingFace Transformers)
-- Optimizer: AdamW (`lr=5e-5`)
-- Max token length: 256
-- Batch size: 16
-- Epochs: 1 (due to runtime limitations)
+```bash
+pip install -r requirements.txt
+```
 
----
+`data/` 폴더에 `IMDB Dataset.csv` 를 넣고:
 
-##  How to Run
+```bash
+python train.py
+```
 
-1. Open with **Google Colab** (click the badge above)
-2. Mount Google Drive and upload `IMDB Dataset.csv`
-3. Run all cells :)
-
-To run locally instead, install the dependencies with `pip install -r requirements.txt` and skip the Google Drive cell.
+학습 완료 후 best model이 `best_model/` 에 저장됩니다.
 
 ---
 
-##  Results
+## Results
 
-Below are the evaluation results after fine-tuning DistilBERT for one epoch using 5,000 training samples and 1,000 test samples from the IMDB dataset.
+> 실행 후 업데이트 예정
 
-**Accuracy: 0.866**
+| 항목 | 값 |
+|------|-----|
+| Test Accuracy | TBD |
+| Negative F1 | TBD |
+| Positive F1 | TBD |
+| Epochs run | TBD |
 
-| Class | Precision | Recall | F1-score | Support |
-|---|---|---|---|---|
-| negative | 0.85 | 0.88 | 0.87 | 496 |
-| positive | 0.88 | 0.85 | 0.86 | 503 |
-| macro avg | 0.87 | 0.87 | 0.87 | 999 |
-| weighted avg | 0.87 | 0.87 | 0.87 | 999 |
+---
+
+## Project Structure
+
+```
+├── config.py        # 하이퍼파라미터
+├── dataset.py       # IMDBDataset + 전처리
+├── train.py         # 학습 / 평가
+├── requirements.txt
+└── data/
+    └── IMDB Dataset.csv
+```
