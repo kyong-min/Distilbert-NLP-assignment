@@ -1,4 +1,3 @@
-import pandas as pd
 import torch
 from torch.amp import GradScaler, autocast
 from torch.utils.data import DataLoader
@@ -7,6 +6,7 @@ from transformers import (
     DistilBertForSequenceClassification,
     get_linear_schedule_with_warmup,
 )
+from datasets import load_dataset
 from sklearn.metrics import accuracy_score, classification_report
 from sklearn.model_selection import train_test_split
 from tqdm import tqdm
@@ -24,23 +24,24 @@ def get_device():
 
 
 def load_data():
-    df = pd.read_csv(config.DATA_PATH)
-    df["label"] = df["sentiment"].map({"positive": 1, "negative": 0})
+    raw = load_dataset("imdb")
 
-    train_full = df[: config.TRAIN_SIZE].copy()
-    test_df = df[config.TRAIN_SIZE : config.TRAIN_SIZE + config.TEST_SIZE].copy()
+    train_texts = raw["train"]["text"][: config.TRAIN_SIZE]
+    train_labels = raw["train"]["label"][: config.TRAIN_SIZE]
+    test_texts = raw["test"]["text"][: config.TEST_SIZE]
+    test_labels = raw["test"]["label"][: config.TEST_SIZE]
 
-    # train → train / val 분리
-    train_df, val_df = train_test_split(
-        train_full,
+    train_texts, val_texts, train_labels, val_labels = train_test_split(
+        train_texts,
+        train_labels,
         test_size=config.VAL_RATIO,
         random_state=42,
-        stratify=train_full["label"],
+        stratify=train_labels,
     )
 
-    train_dataset = IMDBDataset(train_df["review"].tolist(), train_df["label"].tolist())
-    val_dataset = IMDBDataset(val_df["review"].tolist(), val_df["label"].tolist())
-    test_dataset = IMDBDataset(test_df["review"].tolist(), test_df["label"].tolist())
+    train_dataset = IMDBDataset(train_texts, train_labels)
+    val_dataset = IMDBDataset(val_texts, val_labels)
+    test_dataset = IMDBDataset(test_texts, test_labels)
 
     train_loader = DataLoader(train_dataset, batch_size=config.BATCH_SIZE, shuffle=True)
     val_loader = DataLoader(val_dataset, batch_size=config.BATCH_SIZE)

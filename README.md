@@ -31,14 +31,10 @@ IMDB 영화 리뷰 데이터셋으로 DistilBERT를 fine-tuning해 감정(긍/�
 
 ```bash
 pip install -r requirements.txt
-```
-
-`data/` 폴더에 `IMDB Dataset.csv` 를 넣고:
-
-```bash
 python train.py
 ```
 
+IMDB 데이터셋은 HuggingFace `datasets` 라이브러리로 자동 다운로드됩니다.
 학습 완료 후 best model이 `best_model/` 에 저장됩니다.
 
 ---
@@ -62,7 +58,5 @@ python train.py
 ├── config.py        # 하이퍼파라미터
 ├── dataset.py       # IMDBDataset + 전처리
 ├── train.py         # 학습 / 평가
-├── requirements.txt
-└── data/
-    └── IMDB Dataset.csv
+└── requirements.txt
 ```

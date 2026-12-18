@@ -1,4 +1,3 @@
-DATA_PATH = "data/IMDB Dataset.csv"
 BEST_MODEL_PATH = "best_model"
 
 TRAIN_SIZE = 25000       # IMDB 공식 train split 전체
